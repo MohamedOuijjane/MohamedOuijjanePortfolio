@@ -20,6 +20,7 @@ export const routing = defineRouting({
       fr: "/certificats",
     },
     "/blogs": "/blogs",
+    "/blogs/[slug]": "/blogs/[slug]",
   },
 });
 
