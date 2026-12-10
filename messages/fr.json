@@ -175,7 +175,12 @@
   "certificates": {
     "title": "Certificats",
     "empty_main": "Je travaille actuellement à l’obtention de certifications professionnelles. Cette section sera bientôt mise à jour avec mes dernières réalisations.",
-    "empty_note": "En attendant, n’hésitez pas à explorer mes projets ou mon blog."
+    "empty_note": "En attendant, n’hésitez pas à explorer mes projets ou mon blog.",
+    "subtitle": "Certifications vérifiables obtenues auprès d'éditeurs de technologies.",
+    "issued_on": "Délivré le",
+    "verify": "Vérifier",
+    "verify_aria": "Vérifier le certificat {name} (nouvel onglet)",
+    "image_alt": "Certificat {name}"
   },
   "blogs": {
     "title": "Blogs",

@@ -240,20 +240,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </div>
               </div>
 
-              {/* Right Column: Image */}
+              {/* Right Column: Image or gallery */}
               <div className="w-full">
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-transparent">
-                  {project.cover && (
-                    <Image
-                      src={project.cover}
-                      alt={projectTitle}
-                      fill
-                      className="object-contain"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      priority
-                    />
-                  )}
-                </div>
+                {project.gallery && project.gallery.length > 1 ? (
+                  <ProjectHeroCarousel images={project.gallery} />
+                ) : (
+                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-transparent">
+                    {project.cover && (
+                      <Image
+                        src={project.cover}
+                        alt={projectTitle}
+                        fill
+                        className="object-contain"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        priority
+                      />
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           )}
