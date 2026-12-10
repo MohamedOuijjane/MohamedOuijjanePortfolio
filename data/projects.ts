@@ -259,7 +259,6 @@ export const projects: Project[] = [
         fr: "La surveillance et les tentatives sont essentielles dans les charges de travail distribuées",
       },
     ],
-    featured: true,
   },
   {
     slugs: {
@@ -427,7 +426,6 @@ export const projects: Project[] = [
         fr: "L'expérience utilisateur dans la saisie des données impacte considérablement la qualité des données",
       },
     ],
-    featured: true,
   },
   {
     slugs: {
@@ -627,7 +625,6 @@ export const projects: Project[] = [
         fr: "L'automatisation de la génération de documents permet d'économiser d'énormes quantités de temps administratif",
       },
     ],
-    featured: true,
   },
   {
     slugs: {
@@ -742,7 +739,6 @@ export const projects: Project[] = [
         fr: "La réutilisabilité des composants est essentielle pour un code frontend maintenable",
       },
     ],
-    featured: true,
   },
   {
     slugs: {
@@ -800,7 +796,7 @@ export const projects: Project[] = [
       en: "Replaces paper and scattered spreadsheets with a single view of every site's real progress.",
       fr: "Remplace le papier et les fichiers Excel dispersés par une vue unique de l'avancement réel de chaque chantier.",
     },
-    cover: "/images/projects/btp-chantiers/btp-chantiers-1.webp",
+    cover: "/images/projects/btp-chantiers/btp-chantiers-cover.webp",
     gallery: [
       "/images/projects/btp-chantiers/btp-chantiers-1.webp",
       "/images/projects/btp-chantiers/btp-chantiers-2.webp",
@@ -916,6 +912,7 @@ export const projects: Project[] = [
         fr: "Centraliser l'authentification dans la gateway garde les services simples",
       },
     ],
+    featured: true,
   },
   {
     slugs: {
@@ -973,7 +970,7 @@ export const projects: Project[] = [
       en: "Costs nothing at rest and absorbed a 200 req/s profile with 0% errors by scaling to 4 replicas.",
       fr: "Ne coûte rien au repos et a absorbé un profil à 200 req/s sans erreur en passant à 4 réplicas.",
     },
-    cover: "/images/projects/elastic-triage/elastic-triage-1.webp",
+    cover: "/images/projects/elastic-triage/elastic-triage-cover.webp",
     gallery: [
       "/images/projects/elastic-triage/elastic-triage-1.webp",
       "/images/projects/elastic-triage/elastic-triage-2.webp",
@@ -1093,6 +1090,7 @@ export const projects: Project[] = [
         fr: "Une règle de concurrence HTTP met à l'échelle selon le volume de requêtes bien avant la saturation du CPU",
       },
     ],
+    featured: true,
   },
   {
     slugs: {
@@ -1213,6 +1211,7 @@ export const projects: Project[] = [
         fr: "Un lakehouse rend la télémétrie brute interrogeable en SQL standard",
       },
     ],
+    featured: true,
   },
   {
     slugs: {

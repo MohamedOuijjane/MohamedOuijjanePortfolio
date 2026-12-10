@@ -139,6 +139,10 @@
         "title": "Cloud & DevOps",
         "focus": "Déploiements · Environnements · Flux de mise en production"
       },
+      "observability": {
+        "title": "Observabilité",
+        "focus": "Traces distribuées · Tableaux de bord · Tests de charge"
+      },
       "distributed": {
         "title": "Systèmes Distribués",
         "focus": "Distribution de tâches · Modèles client/worker · Bases de la tolérance aux pannes"
@@ -147,8 +151,16 @@
         "title": "IA & Automatisation",
         "focus": "Expérimentation · Évaluation · Automatisation pratique"
       },
+      "testing": {
+        "title": "Tests & Qualité",
+        "focus": "Tests automatisés · Analyse statique · Sécurité du code"
+      },
+      "mde": {
+        "title": "Ingénierie des modèles (MDE)",
+        "focus": "Métamodélisation · DSL · Génération de code"
+      },
       "tooling": {
-        "title": "Outils & Qualité",
+        "title": "Outils & Débogage",
         "focus": "Clean code · Fiabilité · Maintenabilité"
       },
       "leadership": {
@@ -185,8 +197,12 @@
   "blogs": {
     "title": "Blogs",
     "description": "Aperçus, tutoriels et réflexions sur l'ingénierie logicielle, l'architecture et le design.",
-    "tagline": "Explorer l'intersection de l'ingénierie et de la créativité. Bientôt des plongées profondes dans la conception de systèmes et l'architecture frontend.",
+    "tagline": "Explorer l'intersection de l'ingénierie et de la créativité : retours d'expérience techniques tirés de mes projets, de l'architecture à la mesure en production.",
     "wip": "Travail en Cours",
-    "wip_desc": "Je suis en train d'écrire des articles intéressants. Restez à l'écoute pour les mises à jour !"
+    "wip_desc": "Je suis en train d'écrire des articles intéressants. Restez à l'écoute pour les mises à jour !",
+    "read_more": "Lire l'article",
+    "reading_time": "{minutes} min de lecture",
+    "back": "Tous les articles",
+    "view_repo": "Voir le dépôt sur GitHub"
   }
 }

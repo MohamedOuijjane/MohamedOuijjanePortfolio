@@ -139,6 +139,10 @@
         "title": "Cloud & DevOps",
         "focus": "Deployments · Environments · Release workflow"
       },
+      "observability": {
+        "title": "Observability",
+        "focus": "Distributed tracing · Dashboards · Load testing"
+      },
       "distributed": {
         "title": "Distributed Systems",
         "focus": "Task distribution · Client/worker patterns · Fault tolerance basics"
@@ -147,8 +151,16 @@
         "title": "AI & Automation",
         "focus": "Experimentation · Evaluation · Practical automation"
       },
+      "testing": {
+        "title": "Testing & Quality",
+        "focus": "Automated testing · Static analysis · Code security"
+      },
+      "mde": {
+        "title": "Model-Driven Engineering (MDE)",
+        "focus": "Metamodeling · DSLs · Code generation"
+      },
       "tooling": {
-        "title": "Tooling & Quality",
+        "title": "Tooling & Debugging",
         "focus": "Clean code · Reliability · Maintainability"
       },
       "leadership": {
@@ -185,8 +197,12 @@
   "blogs": {
     "title": "Blogs",
     "description": "Insights, tutorials, and thoughts on software engineering, architecture, and design.",
-    "tagline": "Exploring the intersection of engineering and creativity. Coming soon with deep dives into system design and frontend architecture.",
+    "tagline": "Exploring the intersection of engineering and creativity: technical write-ups from my own projects, from architecture to measurements in production.",
     "wip": "Work in Progress",
-    "wip_desc": "I'm currently writing some interesting articles. Stay tuned for updates!"
+    "wip_desc": "I'm currently writing some interesting articles. Stay tuned for updates!",
+    "read_more": "Read article",
+    "reading_time": "{minutes} min read",
+    "back": "All articles",
+    "view_repo": "View the repository on GitHub"
   }
 }
