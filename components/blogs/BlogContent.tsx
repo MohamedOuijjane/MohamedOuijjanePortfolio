@@ -10,7 +10,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={i}
-          className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-gray-800"
+          className="rounded bg-surface-muted px-1.5 py-0.5 font-mono text-[0.9em] text-gray-800"
         >
           {part.slice(1, -1)}
         </code>
@@ -18,7 +18,7 @@ function renderInline(text: string): ReactNode[] {
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-black">
+        <strong key={i} className="font-semibold text-fg-strong">
           {part.slice(2, -2)}
         </strong>
       );
@@ -36,14 +36,14 @@ export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
             return (
               <h2
                 key={i}
-                className="pt-6 text-2xl font-bold text-black md:text-3xl"
+                className="pt-6 text-2xl font-bold text-fg-strong md:text-3xl"
               >
                 {block.text}
               </h2>
             );
           case "h3":
             return (
-              <h3 key={i} className="pt-2 text-xl font-bold text-black">
+              <h3 key={i} className="pt-2 text-xl font-bold text-fg-strong">
                 {block.text}
               </h3>
             );
@@ -69,7 +69,7 @@ export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
             return (
               <pre
                 key={i}
-                className="overflow-x-auto rounded-xl bg-[#0B0F14] p-5 text-sm leading-relaxed text-gray-100"
+                className="overflow-x-auto rounded-xl bg-[#0B0F14] p-5 text-sm leading-relaxed text-gray-100 dark:bg-surface dark:text-fg dark:ring-1 dark:ring-border"
               >
                 <code className="font-mono">{block.code}</code>
               </pre>
@@ -77,7 +77,7 @@ export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
           case "image":
             return (
               <figure key={i} className="my-8">
-                <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+                <div className="overflow-hidden rounded-xl border border-gray-200 bg-surface">
                   <Image
                     src={block.src}
                     alt={block.alt}
@@ -128,7 +128,7 @@ export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
             return (
               <p
                 key={i}
-                className="rounded-xl border border-teal-100 bg-teal-50 px-5 py-4 text-base text-teal-900"
+                className="rounded-xl border border-teal-100 bg-teal-50 dark:bg-teal-400/10 px-5 py-4 text-base text-teal-900"
               >
                 {renderInline(block.text)}
               </p>

@@ -104,13 +104,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {/* Navigation Breadcrumb - Default for all projects EXCEPT Premium Ones */}
         {!isPremiumProject && (
           <div className="mb-8 flex items-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-teal-700 transition-colors">
+            <Link href="/" className="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">
               {tn("home")}
             </Link>
             <ChevronRight className="h-4 w-4" />
             <Link
               href="/projects"
-              className="hover:text-teal-700 transition-colors"
+              className="hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
             >
               {tn("projects")}
             </Link>
@@ -152,14 +152,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
                   <Link
                     href="/"
-                    className="hover:text-teal-700 transition-colors"
+                    className="hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
                   >
                     {tn("home")}
                   </Link>
                   <ChevronRight className="h-4 w-4" />
                   <Link
                     href="/projects"
-                    className="hover:text-teal-700 transition-colors"
+                    className="hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
                   >
                     {tn("projects")}
                   </Link>
@@ -169,11 +169,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   </span>
                 </div>
 
-                <h1 className="text-4xl font-bold text-black md:text-5xl lg:text-6xl leading-tight">
+                <h1 className="text-4xl font-bold text-fg-strong md:text-5xl lg:text-6xl leading-tight">
                   {projectTitle}
                 </h1>
 
-                <p className="text-xl text-gray-600 md:text-2xl leading-relaxed max-w-3xl">
+                <p className="text-xl text-fg-muted md:text-2xl leading-relaxed max-w-3xl">
                   {projectSubtitle}
                 </p>
 
@@ -182,7 +182,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {(project.expandedStack || project.stack).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700 border border-teal-100"
+                      className="rounded-full bg-teal-50 dark:bg-teal-400/10 px-4 py-1.5 text-sm font-medium text-teal-700 dark:text-teal-400 border border-teal-100"
                     >
                       {tech}
                     </span>
@@ -196,7 +196,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       href={project.links.repo}
                       label={t("view_code")}
                       ariaLabel="Open GitHub repository"
-                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-3 text-base font-semibold text-gray-700 transition-all hover:bg-black hover:text-white hover:border-black hover:shadow-lg hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-surface px-8 py-3 text-base font-semibold text-gray-700 transition-all hover:bg-fg-strong hover:text-bg hover:border-fg-strong hover:shadow-lg hover:-translate-y-0.5"
                     />
                   )}
                 </div>
@@ -207,11 +207,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Left Column: Text & Actions */}
               <div className="flex flex-col gap-6">
-                <h1 className="text-4xl font-bold text-black md:text-5xl lg:text-6xl leading-tight">
+                <h1 className="text-4xl font-bold text-fg-strong md:text-5xl lg:text-6xl leading-tight">
                   {projectTitle}
                 </h1>
 
-                <p className="max-w-3xl text-xl text-gray-600 md:text-2xl leading-relaxed">
+                <p className="max-w-3xl text-xl text-fg-muted md:text-2xl leading-relaxed">
                   {projectSubtitle}
                 </p>
 
@@ -220,7 +220,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   {(project.expandedStack || project.stack).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-teal-50 px-4 py-1.5 text-sm font-medium text-teal-700 border border-teal-100"
+                      className="rounded-full bg-teal-50 dark:bg-teal-400/10 px-4 py-1.5 text-sm font-medium text-teal-700 dark:text-teal-400 border border-teal-100"
                     >
                       {tech}
                     </span>
@@ -234,7 +234,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       href={project.links.repo}
                       label={t("view_code")}
                       ariaLabel="Open GitHub repository"
-                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-3 text-base font-semibold text-gray-700 transition-all hover:bg-black hover:text-white hover:border-black hover:shadow-lg hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-surface px-8 py-3 text-base font-semibold text-gray-700 transition-all hover:bg-fg-strong hover:text-bg hover:border-fg-strong hover:shadow-lg hover:-translate-y-0.5"
                     />
                   )}
                 </div>
@@ -270,10 +270,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 2. PROJECT OVERVIEW */}
             {project.fullDescription && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-4">
+                <h2 className="text-2xl font-bold text-fg-strong mb-4">
                   {t("overview")}
                 </h2>
-                <p className="text-lg text-gray-600 leading-relaxed">
+                <p className="text-lg text-fg-muted leading-relaxed">
                   {project.fullDescription[lang]}
                 </p>
               </section>
@@ -282,7 +282,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 3. THE PROBLEM */}
             {project.problem && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-4">
+                <h2 className="text-2xl font-bold text-fg-strong mb-4">
                   {t("problem")}
                 </h2>
                 <div className="bg-red-50/50 border-l-4 border-red-400 p-6 rounded-r-lg">
@@ -296,7 +296,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 4. THE SOLUTION */}
             {project.solution && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-4">
+                <h2 className="text-2xl font-bold text-fg-strong mb-4">
                   {t("solution")}
                 </h2>
                 <div className="bg-teal-50/50 border-l-4 border-teal-500 p-6 rounded-r-lg">
@@ -310,10 +310,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 5. ARCHITECTURE */}
             {project.architecture && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-4">
+                <h2 className="text-2xl font-bold text-fg-strong mb-4">
                   {t("architecture")}
                 </h2>
-                <p className="text-lg text-gray-600 leading-relaxed mb-6">
+                <p className="text-lg text-fg-muted leading-relaxed mb-6">
                   {project.architecture[lang]}
                 </p>
               </section>
@@ -322,19 +322,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 6. HOW IT WORKS */}
             {project.howItWorks && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-6">
+                <h2 className="text-2xl font-bold text-fg-strong mb-6">
                   {t("how_it_works")}
                 </h2>
                 <div className="relative border-l border-gray-200 ml-3 space-y-8">
                   {project.howItWorks.map((step, index) => (
                     <div key={index} className="relative pl-8">
-                      <span className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 ring-4 ring-white">
+                      <span className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-teal-100 ring-4 ring-bg">
                         <span className="h-2 w-2 rounded-full bg-teal-600" />
                       </span>
                       <h4 className="text-lg font-medium text-gray-900 mb-1">
                         {t("step")} {index + 1}
                       </h4>
-                      <p className="text-gray-600">{step[lang]}</p>
+                      <p className="text-fg-muted">{step[lang]}</p>
                     </div>
                   ))}
                 </div>
@@ -344,7 +344,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 9. CHALLENGES & ENGINEERING DECISIONS */}
             {project.challenges && (
               <section>
-                <h2 className="text-2xl font-bold text-black mb-6">
+                <h2 className="text-2xl font-bold text-fg-strong mb-6">
                   {t("challenges")}
                 </h2>
                 <div className="grid gap-4">
@@ -368,14 +368,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="lg:col-span-4 space-y-10">
             {/* 7. TECH STACK */}
             <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
-              <h3 className="text-lg font-bold text-black mb-4 uppercase tracking-wider text-sm">
+              <h3 className="text-lg font-bold text-fg-strong mb-4 uppercase tracking-wider text-sm">
                 {t("tech_stack")}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {(project.techStackDetailed || project.stack).map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 bg-white border border-gray-200 rounded-md text-sm font-medium text-gray-600 shadow-sm"
+                    className="px-3 py-1.5 bg-surface border border-gray-200 rounded-md text-sm font-medium text-fg-muted shadow-sm"
                   >
                     {tech}
                   </span>
@@ -385,15 +385,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             {/* 8. KEY FEATURES */}
             {project.features && (
-              <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
-                <h3 className="text-lg font-bold text-black mb-4 uppercase tracking-wider text-sm">
+              <div className="bg-surface rounded-2xl p-6 border border-gray-100 shadow-sm">
+                <h3 className="text-lg font-bold text-fg-strong mb-4 uppercase tracking-wider text-sm">
                   {t("features")}
                 </h3>
                 <ul className="space-y-3">
                   {project.features.map((feature, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-sm text-gray-600"
+                      className="flex items-start gap-3 text-sm text-fg-muted"
                     >
                       <svg
                         className="w-5 h-5 text-teal-500 flex-shrink-0"
@@ -418,7 +418,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 11. LIMITATIONS */}
             {project.limitations && (
               <div>
-                <h3 className="text-lg font-bold text-black mb-4 uppercase tracking-wider text-sm">
+                <h3 className="text-lg font-bold text-fg-strong mb-4 uppercase tracking-wider text-sm">
                   {t("limitations")}
                 </h3>
                 <ul className="space-y-3">
@@ -438,14 +438,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* 12. FUTURE IMPROVEMENTS */}
             {project.futureImprovements && (
               <div>
-                <h3 className="text-lg font-bold text-black mb-4 uppercase tracking-wider text-sm">
+                <h3 className="text-lg font-bold text-fg-strong mb-4 uppercase tracking-wider text-sm">
                   {t("roadmap")}
                 </h3>
                 <ul className="space-y-3">
                   {project.futureImprovements.map((item, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-sm text-gray-600"
+                      className="flex items-start gap-3 text-sm text-fg-muted"
                     >
                       <span className="text-teal-500">→</span>
                       {item[lang]}
@@ -461,7 +461,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mt-24 pt-10 border-t border-gray-100 flex justify-between items-center">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-medium text-gray-600 hover:text-gray-900 transition-colors"
+            className="group inline-flex items-center gap-2 font-medium text-fg-muted hover:text-gray-900 transition-colors"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             {t("back_to_projects")}
@@ -472,7 +472,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               href={project.links.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 font-medium text-gray-600 hover:text-gray-900 transition-colors"
+              className="group inline-flex items-center gap-2 font-medium text-fg-muted hover:text-gray-900 transition-colors"
             >
               {t("view_on_github")}
               <Github className="h-4 w-4" />

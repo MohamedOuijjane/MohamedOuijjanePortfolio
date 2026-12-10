@@ -64,12 +64,12 @@
          role="dialog"
          aria-modal="true"
          aria-labelledby="modal-title"
-         className="relative max-w-lg w-full rounded-2xl border border-white/10 bg-white shadow-2xl"
+         className="relative max-w-lg w-full rounded-2xl border border-white/10 bg-surface shadow-2xl"
        >
          <div className="px-6 py-6 sm:px-8">
            <h2
              id="modal-title"
-             className="text-xl font-bold text-[#0B0F14]"
+             className="text-xl font-bold text-fg"
            >
              {title}
            </h2>
@@ -78,7 +78,7 @@
              <button
                ref={closeRef}
                onClick={onClose}
-               className="rounded-full bg-black px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
+               className="rounded-full bg-fg-strong px-6 py-2.5 text-sm font-bold text-bg transition-colors hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
              >
                Close
              </button>

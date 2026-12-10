@@ -51,7 +51,7 @@ export function BackToTop() {
       <button
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0B0F14] shadow-lg border border-gray-100 transition-all duration-300 md:h-12 md:w-12 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+        className={`fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-fg shadow-lg border border-gray-100 transition-all duration-300 md:h-12 md:w-12 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
           isVisible
             ? "translate-y-0 opacity-100"
             : "translate-y-10 opacity-0 pointer-events-none"
@@ -72,7 +72,7 @@ export function BackToTop() {
             cy="24"
           />
           <circle
-            className="text-teal-700 transition-all duration-150 ease-out"
+            className="text-teal-700 dark:text-teal-400 transition-all duration-150 ease-out"
             strokeWidth="2"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}

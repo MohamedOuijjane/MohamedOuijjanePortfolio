@@ -3,7 +3,7 @@ import { SocialRail } from "@/components/SocialRail";
 
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bg">
       <TopNav />
       <SocialRail />
       <main className="mx-auto max-w-4xl px-6 py-12">

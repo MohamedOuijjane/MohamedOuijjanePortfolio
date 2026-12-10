@@ -42,7 +42,7 @@ export default function ProjectsClient() {
   }, [activeFilter]);
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-bg relative">
       <AnimatedLines />
       <TopNav />
       <SocialRail />
@@ -51,7 +51,7 @@ export default function ProjectsClient() {
           <h1 className="mb-4 text-5xl font-bold tracking-tight text-gray-900 md:text-6xl lg:text-7xl">
             {t("heading")}
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl leading-relaxed">
+          <p className="text-xl text-fg-muted max-w-2xl leading-relaxed">
             {t("subheading")}
           </p>
 
@@ -62,8 +62,8 @@ export default function ProjectsClient() {
                 onClick={() => setActiveFilter(filter.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeFilter === filter.id
-                    ? "bg-black text-white shadow-md transform scale-105"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900"
+                    ? "bg-fg-strong text-bg shadow-md transform scale-105"
+                    : "bg-surface-muted text-fg-muted hover:bg-gray-200 hover:text-gray-900"
                 }`}
               >
                 {t(`filters.${filter.id}`)}

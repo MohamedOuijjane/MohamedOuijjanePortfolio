@@ -72,10 +72,10 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
           className="mx-auto max-w-5xl"
         >
           <div className="mb-12">
-            <h2 className="text-4xl font-bold tracking-tight text-[#0B0F14] md:text-5xl">
+            <h2 className="text-4xl font-bold tracking-tight text-fg md:text-5xl">
               {t("heading")}
             </h2>
-            <p className="mt-6 max-w-2xl text-xl text-gray-600 leading-relaxed">
+            <p className="mt-6 max-w-2xl text-xl text-fg-muted leading-relaxed">
               {t("subheading")}
             </p>
           </div>
@@ -130,7 +130,7 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                       className={cn(
                         "group relative flex items-center whitespace-nowrap px-4 py-3 text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-teal-700 lg:whitespace-normal lg:text-left rounded-lg lg:rounded-none lg:rounded-r-lg",
                         isActive
-                          ? "text-[#0B0F14] bg-gray-50 lg:bg-transparent"
+                          ? "text-fg bg-gray-50 lg:bg-transparent"
                           : "text-gray-500 hover:text-gray-900 hover:bg-gray-50 lg:hover:bg-transparent lg:hover:pl-6",
                       )}
                     >
@@ -138,7 +138,7 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                       {isActive && (
                         <motion.div
                           layoutId="activeTabIndicator"
-                          className="absolute left-0 top-0 hidden h-full w-[2px] bg-[#0B0F14] lg:block"
+                          className="absolute left-0 top-0 hidden h-full w-[2px] bg-fg lg:block"
                           transition={{
                             type: "spring",
                             stiffness: 300,
@@ -151,7 +151,7 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                       {isActive && (
                         <motion.div
                           layoutId="activeTabIndicatorMobile"
-                          className="absolute bottom-0 left-0 h-[2px] w-full bg-[#0B0F14] lg:hidden"
+                          className="absolute bottom-0 left-0 h-[2px] w-full bg-fg lg:hidden"
                         />
                       )}
 
@@ -181,14 +181,14 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                   initial="hidden"
                   animate="visible"
                   exit="exit"
-                  className="rounded-2xl border border-gray-100 bg-white/60 p-6 backdrop-blur-sm shadow-sm sm:p-8"
+                  className="rounded-2xl border border-gray-100 bg-surface/60 p-6 backdrop-blur-sm shadow-sm sm:p-8"
                 >
                   <div className="mb-6 border-b border-gray-100 pb-4">
-                    <h3 className="text-2xl font-bold text-[#0B0F14]">
+                    <h3 className="text-2xl font-bold text-fg">
                       {t(`categories.${activeCategory.id}.title`)}
                     </h3>
-                    <div className="mt-2 flex items-center gap-2 text-sm text-gray-600">
-                      <span className="font-semibold text-teal-700">
+                    <div className="mt-2 flex items-center gap-2 text-sm text-fg-muted">
+                      <span className="font-semibold text-teal-700 dark:text-teal-400">
                         {t("focus")}:
                       </span>
                       <span>{t(`categories.${activeCategory.id}.focus`)}</span>
@@ -208,7 +208,7 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                           ? activeCategory.skills.map((key) => (
                               <div
                                 key={key}
-                                className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 cursor-default"
+                                className="inline-flex items-center rounded-md bg-surface-muted px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 cursor-default"
                               >
                                 {t(`categories.leadership.items.${key}`)}
                               </div>
@@ -216,7 +216,7 @@ export function Skills({ variant = "home" }: { variant?: "home" | "about" }) {
                           : activeCategory.tech.map((item) => (
                               <div
                                 key={item}
-                                className="inline-flex items-center rounded-md bg-gray-100 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 cursor-default"
+                                className="inline-flex items-center rounded-md bg-surface-muted px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 cursor-default"
                               >
                                 {item}
                               </div>

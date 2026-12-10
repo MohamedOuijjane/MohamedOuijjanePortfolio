@@ -29,7 +29,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg"
         >
           <div className="flex flex-col items-center justify-center gap-8">
             <motion.div
@@ -44,7 +44,7 @@ export function Preloader() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-              className="font-mono text-2xl md:text-3xl font-medium text-black"
+              className="font-mono text-2xl md:text-3xl font-medium text-fg-strong"
             >
               &lt;Hello World! /&gt;
             </motion.p>

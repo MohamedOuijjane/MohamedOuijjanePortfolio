@@ -45,31 +45,31 @@ export function ServiceHoverList({
             key={item.id}
             tabIndex={0}
             className={[
-              "group relative rounded-2xl border border-gray-100 bg-white/45 backdrop-blur-sm shadow-sm",
+              "group relative rounded-2xl border border-gray-100 bg-surface/45 backdrop-blur-sm shadow-sm",
               "transition-[border-color,background-color,box-shadow] duration-300 ease-out",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700",
-              "[@media(hover:hover)]:hover:border-[#0B0F14] [@media(hover:hover)]:hover:bg-white/70 [@media(hover:hover)]:hover:shadow-lg",
-              "[@media(hover:hover)]:focus-within:border-[#0B0F14] [@media(hover:hover)]:focus-within:bg-white/70 [@media(hover:hover)]:focus-within:shadow-lg",
+              "[@media(hover:hover)]:hover:border-fg [@media(hover:hover)]:hover:bg-surface/70 [@media(hover:hover)]:hover:shadow-lg",
+              "[@media(hover:hover)]:focus-within:border-fg [@media(hover:hover)]:focus-within:bg-surface/70 [@media(hover:hover)]:focus-within:shadow-lg",
             ].join(" ")}
           >
             <div className="pointer-events-none absolute left-5 top-5 h-5 w-5 opacity-0 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100">
-              <span className="absolute left-0 top-0 h-full w-[2px] bg-[#0B0F14]/60" />
-              <span className="absolute left-0 top-0 h-[2px] w-full bg-[#0B0F14]/60" />
+              <span className="absolute left-0 top-0 h-full w-[2px] bg-fg/60" />
+              <span className="absolute left-0 top-0 h-[2px] w-full bg-fg/60" />
             </div>
 
             <div className="pointer-events-none absolute bottom-5 right-5 h-5 w-5 opacity-0 transition-opacity duration-200 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100">
-              <span className="absolute bottom-0 right-0 h-full w-[2px] bg-[#0B0F14]/60" />
-              <span className="absolute bottom-0 right-0 h-[2px] w-full bg-[#0B0F14]/60" />
+              <span className="absolute bottom-0 right-0 h-full w-[2px] bg-fg/60" />
+              <span className="absolute bottom-0 right-0 h-[2px] w-full bg-fg/60" />
             </div>
 
             <div className="p-8 text-center">
               <Icon className="mx-auto mb-4 h-7 w-7 text-neutral-500 transition-colors duration-200 [@media(hover:hover)]:group-hover:text-neutral-700 [@media(hover:hover)]:group-focus-within:text-neutral-700" />
 
-              <h3 className="font-sans text-xl font-bold text-[#0B0F14]">
+              <h3 className="font-sans text-xl font-bold text-fg">
                 {item.title[locale]}
               </h3>
 
-              <p className="mt-3 font-sans text-gray-600">
+              <p className="mt-3 font-sans text-fg-muted">
                 {item.description[locale]}
               </p>
 
@@ -81,7 +81,7 @@ export function ServiceHoverList({
                   "[@media(hover:hover)]:group-focus-within:max-h-32 [@media(hover:hover)]:group-focus-within:opacity-100",
                 ].join(" ")}
               >
-                <p className="mt-4 font-sans text-sm font-medium text-gray-600">
+                <p className="mt-4 font-sans text-sm font-medium text-fg-muted">
                   {item.deliverables[locale]}
                 </p>
 

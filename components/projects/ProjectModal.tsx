@@ -69,7 +69,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
           <motion.div
             ref={modalRef}
             layoutId={`project-card-${project.slugs.en}`}
-            className={`relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl ${satoshi.variable} font-sans`}
+            className={`relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl ${satoshi.variable} font-sans`}
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -79,7 +79,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute right-4 top-4 z-20 rounded-full bg-black/5 p-2 text-gray-500 transition-colors hover:bg-black/10 hover:text-black md:right-6 md:top-6"
+              className="absolute right-4 top-4 z-20 rounded-full bg-fg-strong/5 p-2 text-gray-500 transition-colors hover:bg-fg-strong/10 hover:text-fg-strong md:right-6 md:top-6"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
@@ -87,7 +87,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
 
             <div className="flex flex-col md:flex-row">
               {/* Image Section (Left/Top) */}
-              <div className="relative h-64 w-full bg-gray-100 md:h-auto md:w-2/5">
+              <div className="relative h-64 w-full bg-surface-muted md:h-auto md:w-2/5">
                 {/* Fallback SVG */}
                 <div className="absolute inset-0 flex items-center justify-center text-gray-400">
                   <svg
@@ -122,7 +122,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                   {project.stack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 ring-1 ring-inset ring-teal-700/10"
+                      className="rounded-full bg-teal-50 dark:bg-teal-400/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 ring-1 ring-inset ring-teal-700/10"
                     >
                       {tech}
                     </span>
@@ -133,7 +133,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                   {projectTitle}
                 </h2>
 
-                <p className="mb-8 flex-1 text-base leading-relaxed text-gray-600">
+                <p className="mb-8 flex-1 text-base leading-relaxed text-fg-muted">
                   {projectSummary}
                 </p>
 
@@ -162,7 +162,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                       pathname: "/projects/[slug]",
                       params: { slug: projectSlug },
                     }}
-                    className="flex items-center gap-2 rounded-xl bg-black px-6 py-3 text-sm font-bold text-white transition-all hover:bg-neutral-800 active:scale-95"
+                    className="flex items-center gap-2 rounded-xl bg-fg-strong px-6 py-3 text-sm font-bold text-bg transition-all hover:bg-neutral-800 active:scale-95"
                   >
                     {t("view_details")}
                     <ExternalLink className="h-4 w-4" />
@@ -173,7 +173,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                         href={project.links.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:text-black active:scale-95"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 text-fg-muted transition-all hover:bg-gray-50 hover:text-fg-strong active:scale-95"
                         title={t("view_code")}
                       >
                         <Github className="h-5 w-5" />
@@ -184,7 +184,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                         href={project.links.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:text-black active:scale-95"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 text-fg-muted transition-all hover:bg-gray-50 hover:text-fg-strong active:scale-95"
                         title={t("visit_site")}
                       >
                         <ExternalLink className="h-5 w-5" />

@@ -38,8 +38,8 @@ export function HoverExpandPill({
         "relative flex items-center justify-center rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] focus-visible:ring-offset-2",
         "h-9 min-w-[36px] px-2",
         active
-          ? "bg-black text-white"
-          : "bg-neutral-100 text-[#0B0F14]/70 hover:bg-black hover:text-white",
+          ? "bg-fg-strong text-bg"
+          : "bg-neutral-100 text-fg/70 hover:bg-fg-strong hover:text-bg",
         isActive && !active && "bg-[#2FAE8A]/10 text-[#2FAE8A]",
         className,
       )}

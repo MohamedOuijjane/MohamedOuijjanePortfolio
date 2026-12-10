@@ -56,17 +56,17 @@ export function Footer() {
                   alt="WeJan Logo"
                   width={120}
                   height={40}
-                  className="h-auto w-auto"
+                  className="h-auto w-auto dark:invert dark:hue-rotate-180"
                 />
               </Link>
-              <p className="max-w-xs text-base leading-relaxed text-gray-600">
+              <p className="max-w-xs text-base leading-relaxed text-fg-muted">
                 {t("tagline")}
               </p>
             </div>
 
             {/* Quick Links Column */}
             <div className="space-y-6">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#0B0F14]">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-fg">
                 {t("quick_links")}
               </h3>
               <ul className="space-y-4">
@@ -74,7 +74,7 @@ export function Footer() {
                   <Link
                     href="/"
                     onClick={(e) => handleScrollTo(e, "home")}
-                    className="text-gray-600 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="text-fg-muted transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   >
                     {tn("home")}
                   </Link>
@@ -82,7 +82,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/projects"
-                    className="text-gray-600 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="text-fg-muted transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   >
                     {tn("work")}
                   </Link>
@@ -90,7 +90,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/blogs"
-                    className="text-gray-600 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="text-fg-muted transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   >
                     {tn("blogs")}
                   </Link>
@@ -99,7 +99,7 @@ export function Footer() {
                   <Link
                     href={{ pathname: "/", hash: "about" }}
                     onClick={(e) => handleScrollTo(e, "about")}
-                    className="text-gray-600 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="text-fg-muted transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   >
                     {tn("about")}
                   </Link>
@@ -108,7 +108,7 @@ export function Footer() {
                   <Link
                     href={{ pathname: "/", hash: "contact" }}
                     onClick={(e) => handleScrollTo(e, "contact", "center")}
-                    className="text-gray-600 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                    className="text-fg-muted transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   >
                     {tn("contact")}
                   </Link>
@@ -118,16 +118,16 @@ export function Footer() {
 
             {/* Contact & Social Column */}
             <div className="space-y-6">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#0B0F14]">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-fg">
                 {t("social")}
               </h3>
-              <p className="text-gray-600">{t("collab")}</p>
+              <p className="text-fg-muted">{t("collab")}</p>
               <div className="flex items-center gap-4">
                 <a
                   href="https://github.com/MohamedOuijjane"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-[#0B0F14] transition-all hover:border-gray-900 hover:bg-gray-100 hover:text-[#0B0F14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-fg transition-all hover:border-gray-900 hover:bg-surface-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   aria-label="GitHub"
                 >
                   <GitHubIcon className="h-5 w-5" />
@@ -136,14 +136,14 @@ export function Footer() {
                   href="https://www.linkedin.com/in/mohamedouijjane"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-[#0B0F14] transition-all hover:border-gray-900 hover:bg-gray-100 hover:text-[#0B0F14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-fg transition-all hover:border-gray-900 hover:bg-surface-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   aria-label="LinkedIn"
                 >
                   <LinkedInIcon className="h-5 w-5" />
                 </a>
                 <a
                   href="mailto:ouijjanemohamed2024@gmail.com?subject=Contact%20from%20Portfolio"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-[#0B0F14] transition-all hover:border-gray-900 hover:bg-gray-100 hover:text-[#0B0F14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 text-fg transition-all hover:border-gray-900 hover:bg-surface-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   aria-label="Email"
                 >
                   <GmailIcon className="h-5 w-5" />
@@ -163,14 +163,14 @@ export function Footer() {
             <div className="flex items-center gap-8">
               <Link
                 href="/projects"
-                className="text-sm text-gray-500 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="text-sm text-gray-500 transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
                 {tn("work")}
               </Link>
               <Link
                 href={{ pathname: "/", hash: "contact" }}
                 onClick={(e) => handleScrollTo(e, "contact", "center")}
-                className="text-sm text-gray-500 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="text-sm text-gray-500 transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
                 {tn("contact")}
               </Link>
@@ -184,7 +184,7 @@ export function Footer() {
                     behavior: prefersReducedMotion ? "auto" : "smooth",
                   });
                 }}
-                className="text-sm text-gray-500 transition-colors hover:text-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className="text-sm text-gray-500 transition-colors hover:text-teal-700 dark:hover:text-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
               >
                 {useTranslations("common")("back_to_top")} ↑
               </button>

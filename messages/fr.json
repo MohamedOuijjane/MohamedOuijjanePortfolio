@@ -103,7 +103,12 @@
     "resume": "CV",
     "projects_desc": "Travaux sélectionnés, études de cas et réalisations.",
     "certificates_desc": "Apprentissage et titres de compétences vérifiés.",
-    "resume_desc": "Expérience professionnelle et compétences."
+    "resume_desc": "Expérience professionnelle et compétences.",
+    "theme_to_dark": "Passer au thème sombre",
+    "theme_to_light": "Passer au thème clair",
+    "theme_dark": "Sombre",
+    "theme_light": "Clair",
+    "theme": "Thème"
   },
   "about": {
     "heading": "À Propos de Moi",

@@ -45,27 +45,27 @@ export default async function CertificatesPage({
   });
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-bg relative">
       <AnimatedLines />
       <TopNav />
       <SocialRail />
       <main className="mx-auto max-w-5xl px-6 py-24 md:py-32 relative z-10">
         <div className="mb-12">
-          <h1 className="mb-4 text-5xl font-bold tracking-tight text-black md:text-6xl lg:text-7xl">
+          <h1 className="mb-4 text-5xl font-bold tracking-tight text-fg-strong md:text-6xl lg:text-7xl">
             {t("title")}
           </h1>
         </div>
 
         {certificates.length > 0 ? (
           <>
-            <p className="mb-12 max-w-2xl text-lg text-gray-600">
+            <p className="mb-12 max-w-2xl text-lg text-fg-muted">
               {t("subtitle")}
             </p>
             <ul className="grid grid-cols-1 gap-8 md:grid-cols-2">
               {certificates.map((cert) => (
                 <li
                   key={cert.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:border-gray-300 hover:shadow-lg"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-surface transition-all duration-300 hover:border-gray-300 hover:shadow-lg"
                 >
                   <div className="relative aspect-[1200/630] w-full overflow-hidden border-b border-gray-100 bg-gray-50">
                     <Image
@@ -78,10 +78,10 @@ export default async function CertificatesPage({
                   </div>
                   <div className="flex flex-1 flex-col gap-4 p-6">
                     <div>
-                      <h2 className="text-xl font-bold text-black">
+                      <h2 className="text-xl font-bold text-fg-strong">
                         {cert.name[lang]}
                       </h2>
-                      <p className="mt-1 text-gray-600">{cert.issuer}</p>
+                      <p className="mt-1 text-fg-muted">{cert.issuer}</p>
                     </div>
                     <p className="text-sm text-gray-500">
                       {t("issued_on")}{" "}
@@ -95,7 +95,7 @@ export default async function CertificatesPage({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t("verify_aria", { name: cert.name[lang] })}
-                        className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2 text-sm font-semibold text-gray-700 transition-all hover:border-black hover:bg-black hover:text-white"
+                        className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-surface px-5 py-2 text-sm font-semibold text-gray-700 transition-all hover:border-fg-strong hover:bg-fg-strong hover:text-bg"
                       >
                         {t("verify")}
                         <ExternalLink className="h-4 w-4" />
@@ -109,7 +109,7 @@ export default async function CertificatesPage({
         ) : (
           <section className="py-20">
             <div className="mx-auto max-w-xl text-center">
-              <div className="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-teal-50 dark:bg-teal-400/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-2xl">🎓</span>
               </div>
               <p className="text-lg text-gray-700">{t("empty_main")}</p>

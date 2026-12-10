@@ -20,16 +20,16 @@ export function PortfolioPreview() {
       <GlassCard className="relative z-10 px-8 py-[3cm] sm:px-12 lg:px-16 w-[calc(100%+6cm)] -ml-[3cm]">
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="transform translate-x-[1.5cm]">
-            <h2 className="font-sans text-3xl font-bold text-[#0B0F14] md:text-4xl">
+            <h2 className="font-sans text-3xl font-bold text-fg md:text-4xl">
               {t("heading")}
             </h2>
-            <p className="mt-4 max-w-2xl text-lg text-gray-600">
+            <p className="mt-4 max-w-2xl text-lg text-fg-muted">
               {t("subheading")}
             </p>
           </div>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 font-semibold text-black hover:text-black/80 transform -translate-x-[1cm]"
+            className="group inline-flex items-center gap-2 font-semibold text-fg-strong hover:text-fg-strong/80 transform -translate-x-[1cm]"
           >
             {t("view_all")}
             <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />

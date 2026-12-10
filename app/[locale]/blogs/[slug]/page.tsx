@@ -77,14 +77,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-bg relative">
       <AnimatedLines />
       <TopNav />
       <SocialRail />
       <main className="mx-auto max-w-3xl px-6 py-24 md:py-32 relative z-10">
         <Link
           href="/blogs"
-          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-teal-700"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition-colors hover:text-teal-700 dark:hover:text-teal-400"
         >
           <ArrowLeft className="h-4 w-4" />
           {t("back")}
@@ -99,17 +99,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {" · "}
               {t("reading_time", { minutes: post.readingMinutes })}
             </p>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-black md:text-5xl">
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-fg-strong md:text-5xl">
               {post.title[lang]}
             </h1>
-            <p className="mt-6 text-xl leading-relaxed text-gray-600">
+            <p className="mt-6 text-xl leading-relaxed text-fg-muted">
               {post.excerpt[lang]}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-teal-700 border border-teal-100"
+                  className="rounded-full bg-teal-50 dark:bg-teal-400/10 px-3 py-1 text-sm font-medium text-teal-700 dark:text-teal-400 border border-teal-100"
                 >
                   {tag}
                 </span>
@@ -118,7 +118,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </header>
 
           {!post.hideCoverInArticle && (
-            <div className="relative mb-12 aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <div className="relative mb-12 aspect-video w-full overflow-hidden rounded-2xl border border-gray-200 bg-surface">
               <Image
                 src={post.cover}
                 alt={post.title[lang]}
@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 href={post.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-base font-semibold text-gray-700 transition-all hover:border-black hover:bg-black hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-surface px-6 py-3 text-base font-semibold text-gray-700 transition-all hover:border-fg-strong hover:bg-fg-strong hover:text-bg"
               >
                 <Github className="h-5 w-5" />
                 {t("view_repo")}

@@ -12,7 +12,8 @@ import WebVitals from "@/app/_components/WebVitals";
 import { BackToTop } from "@/components/BackToTop";
 import { Preloader } from "@/components/Preloader";
 import { PageFadeWrapper } from "@/components/PageFadeWrapper";
-import { Toaster } from "sonner";
+import { ThemedToaster } from "@/components/ThemedToaster";
+import { ThemeProvider } from "next-themes";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -54,25 +55,40 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${satoshi.variable} font-sans`}>
+    <html
+      lang={locale}
+      className={`${satoshi.variable} font-sans`}
+      suppressHydrationWarning
+    >
       <head>
-        <meta name="theme-color" content="#ffffff" />
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `html, body { background-color: #ffffff !important; }`,
-          }}
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content="#ffffff"
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content="#0B0F14"
         />
       </head>
       <body className="antialiased min-h-screen flex flex-col overflow-x-hidden">
-        <NextIntlClientProvider messages={messages} locale={locale}>
-          <Toaster position="top-center" richColors />
-          <Preloader />
-          <WebVitals />
-          <PageFadeWrapper>
-            <main className="flex-1">{children}</main>
-          </PageFadeWrapper>
-          <BackToTop />
-        </NextIntlClientProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <NextIntlClientProvider messages={messages} locale={locale}>
+            <ThemedToaster />
+            <Preloader />
+            <WebVitals />
+            <PageFadeWrapper>
+              <main className="flex-1">{children}</main>
+            </PageFadeWrapper>
+            <BackToTop />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
