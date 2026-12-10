@@ -27,6 +27,24 @@ export function HeroCardLines({
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
   const mousePos = useRef({ x: 0, y: 0 });
+  // Line colour from the theme (--hero-line as "r, g, b" and --hero-line-alpha).
+  const lineColor = useRef({ rgb: "0, 0, 0", alpha: 1 });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => {
+      const cs = getComputedStyle(root);
+      const rgb = cs.getPropertyValue("--hero-line").trim() || "0, 0, 0";
+      const alpha = parseFloat(cs.getPropertyValue("--hero-line-alpha")) || 1;
+      lineColor.current = { rgb, alpha };
+    };
+    read();
+    // next-themes toggles the `dark` class on <html>: re-read the colour at
+    // once; the animation loop below repaints on its next frame.
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["class", "style"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -115,7 +133,8 @@ export function HeroCardLines({
 
         ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
 
-        ctx.strokeStyle = `rgba(0, 0, 0, ${opacity})`;
+        const { rgb, alpha } = lineColor.current;
+        ctx.strokeStyle = `rgba(${rgb}, ${Math.min(1, opacity * alpha)})`;
         ctx.lineWidth = line.thickness;
         ctx.lineCap = "round";
         ctx.stroke();

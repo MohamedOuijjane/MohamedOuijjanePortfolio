@@ -19,6 +19,7 @@ import {
   HamburgerIcon,
 } from "./icons";
 import { HoverExpandPill } from "./ui/hover-expand-pill";
+import { ThemeToggle } from "./ThemeToggle";
 
 type NavKey = "home" | "work" | "blogs" | "about" | "contact";
 
@@ -39,7 +40,7 @@ const getActiveNavKey = (pathname: string): NavKey | null => {
 };
 
 const NavItemHover = () => (
-  <span className="absolute inset-0 -z-10 scale-95 rounded-full bg-black/90 opacity-0 transition-all duration-200 ease-out group-hover:scale-100 group-hover:opacity-100" />
+  <span className="absolute inset-0 -z-10 scale-95 rounded-full bg-fg-strong/90 opacity-0 transition-all duration-200 ease-out group-hover:scale-100 group-hover:opacity-100" />
 );
 
 interface DropdownTileProps {
@@ -65,10 +66,10 @@ const DropdownTile = ({
   external,
   className = "",
 }: DropdownTileProps) => {
-  const containerClasses = `group relative flex flex-col justify-between rounded-xl border p-3.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+  const containerClasses = `group relative flex flex-col justify-between rounded-xl border p-3.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-fg-strong ${
     isActive
-      ? "border-black bg-black/5 shadow-sm"
-      : "border-[#E6E8EC] bg-white hover:bg-black/5 focus-visible:bg-black/5"
+      ? "border-fg-strong bg-fg-strong/5 shadow-sm"
+      : "border-border bg-surface hover:bg-fg-strong/5 focus-visible:bg-fg-strong/5"
   } ${isFeatured ? "min-h-[85px]" : "min-h-[110px]"} ${className}`;
 
   const content = (
@@ -76,7 +77,7 @@ const DropdownTile = ({
       <div className="flex items-start justify-between">
         <div
           className={`flex h-8 w-8 items-center justify-center transition-colors duration-100 ${
-            isActive ? "text-black" : "text-neutral-400 group-hover:text-black"
+            isActive ? "text-fg-strong" : "text-neutral-400 group-hover:text-fg-strong"
           }`}
         >
           {React.cloneElement(
@@ -88,14 +89,14 @@ const DropdownTile = ({
         </div>
         <ArrowUpRightIcon
           className={`h-3.5 w-3.5 transition-all duration-100 ${
-            isActive ? "text-black" : "text-neutral-300 group-hover:text-black"
+            isActive ? "text-fg-strong" : "text-neutral-300 group-hover:text-fg-strong"
           }`}
         />
       </div>
       <div className="mt-2.5">
         <h3
           className={`font-sans text-[13px] font-bold transition-colors duration-100 ${
-            isActive ? "text-[#0B0F14]" : "text-black"
+            isActive ? "text-fg" : "text-fg-strong"
           }`}
         >
           {title}
@@ -265,10 +266,10 @@ export function TopNav() {
   }, []);
 
   const desktopLinkBaseClass =
-    "group relative flex items-center justify-center px-4 py-2 h-9 font-sans text-sm font-medium leading-none transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] focus-visible:ring-offset-2 hover:text-white focus-visible:text-white";
+    "group relative flex items-center justify-center px-4 py-2 h-9 font-sans text-sm font-medium leading-none transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] focus-visible:ring-offset-2 hover:text-bg focus-visible:text-bg";
 
   const mobileLinkBaseClass =
-    "block rounded-lg px-4 py-3 font-sans text-sm font-medium transition-colors duration-200 hover:bg-[#E6E8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]";
+    "block rounded-lg px-4 py-3 font-sans text-sm font-medium transition-colors duration-200 hover:bg-border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]";
 
   const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -367,7 +368,7 @@ export function TopNav() {
         className={`mx-auto transition-all duration-300 ease-out ${
           atTop
             ? "max-w-full w-full mt-0 shadow-none border-transparent bg-transparent backdrop-blur-none overflow-visible"
-            : "pointer-events-auto mt-2 max-w-[1200px] w-[95%] rounded-full border border-black/10 bg-white/95 supports-[backdrop-filter]:bg-white/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_4px_6px_-2px_rgba(0,0,0,0.05)] overflow-visible"
+            : "pointer-events-auto mt-2 max-w-[1200px] w-[95%] rounded-full border border-fg-strong/10 bg-surface/95 supports-[backdrop-filter]:bg-surface/70 backdrop-blur-xl backdrop-saturate-150 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_4px_6px_-2px_rgba(0,0,0,0.05)] overflow-visible"
         }`}
       >
         <nav
@@ -392,8 +393,8 @@ export function TopNav() {
                 onClick={handleHomeClick}
                 className={`${desktopLinkBaseClass} ${
                   activeNavKey === "home"
-                    ? "text-[#0B0F14]"
-                    : "text-[#0B0F14]/70"
+                    ? "text-fg"
+                    : "text-fg/70"
                 }`}
               >
                 <NavItemHover />
@@ -418,8 +419,8 @@ export function TopNav() {
                 type="button"
                 className={`${desktopLinkBaseClass} gap-1 ${
                   activeNavKey === "work"
-                    ? "text-[#0B0F14]"
-                    : "text-[#0B0F14]/70"
+                    ? "text-fg"
+                    : "text-fg/70"
                 }`}
                 aria-haspopup="menu"
                 aria-expanded={isProjectsOpen}
@@ -439,7 +440,7 @@ export function TopNav() {
                 />
               </button>
               <div
-                className={`absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 rounded-xl border border-[#E6E8EC] bg-white/95 p-2.5 shadow-xl backdrop-blur-xl transition-all duration-150 z-[60] ${
+                className={`absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 rounded-xl border border-border bg-surface/95 p-2.5 shadow-xl backdrop-blur-xl transition-all duration-150 z-[60] ${
                   prefersReducedMotion
                     ? isProjectsOpen
                       ? "pointer-events-auto opacity-100"
@@ -492,8 +493,8 @@ export function TopNav() {
                 href="/blogs"
                 className={`${desktopLinkBaseClass} ${
                   activeNavKey === "blogs"
-                    ? "text-[#0B0F14]"
-                    : "text-[#0B0F14]/70"
+                    ? "text-fg"
+                    : "text-fg/70"
                 }`}
               >
                 <NavItemHover />
@@ -507,8 +508,8 @@ export function TopNav() {
                 onClick={handleAboutClick}
                 className={`${desktopLinkBaseClass} ${
                   activeNavKey === "about"
-                    ? "text-[#0B0F14]"
-                    : "text-[#0B0F14]/70"
+                    ? "text-fg"
+                    : "text-fg/70"
                 }`}
               >
                 <NavItemHover />
@@ -522,8 +523,8 @@ export function TopNav() {
                 onClick={handleContactClick}
                 className={`${desktopLinkBaseClass} ${
                   activeNavKey === "contact"
-                    ? "text-[#0B0F14]"
-                    : "text-[#0B0F14]/70"
+                    ? "text-fg"
+                    : "text-fg/70"
                 }`}
               >
                 <NavItemHover />
@@ -533,6 +534,9 @@ export function TopNav() {
           </ul>
 
           <div className="flex items-center gap-3">
+            {/* Theme Toggle Button (left of the globe, so nothing else moves) */}
+            <ThemeToggle />
+
             {/* Language Switcher */}
             {/* Language Toggle Button */}
             <HoverExpandPill
@@ -560,7 +564,7 @@ export function TopNav() {
                 duration: 0.25,
                 ease: [0.23, 1, 0.32, 1],
               }}
-              className="hidden sm:flex h-9 items-center justify-center rounded-full bg-black text-xs font-sans font-bold text-white transition-all duration-200 hover:bg-neutral-800 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] focus-visible:ring-offset-2 overflow-hidden relative"
+              className="hidden sm:flex h-9 items-center justify-center rounded-full bg-fg-strong text-xs font-sans font-bold text-bg transition-all duration-200 hover:bg-neutral-800 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] focus-visible:ring-offset-2 overflow-hidden relative"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {!isResumeExpanded ? (
@@ -591,7 +595,7 @@ export function TopNav() {
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex h-9 w-9 items-center justify-center rounded-md text-[#0B0F14] transition-colors hover:bg-[#E6E8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-md text-fg transition-colors hover:bg-border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A] lg:hidden"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
@@ -608,7 +612,7 @@ export function TopNav() {
         {isMenuOpen && (
           <div
             id="mobile-menu"
-            className="absolute left-4 right-4 top-full mt-2 rounded-xl border border-[#E6E8EC] bg-white p-4 shadow-lg lg:hidden"
+            className="absolute left-4 right-4 top-full mt-2 rounded-xl border border-border bg-surface p-4 shadow-lg lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               <li>
@@ -618,7 +622,7 @@ export function TopNav() {
                   className={`${mobileLinkBaseClass} ${
                     activeNavKey === "home"
                       ? "bg-[#2FAE8A]/10 text-[#2FAE8A]"
-                      : "text-[#0B0F14]"
+                      : "text-fg"
                   }`}
                 >
                   {t("home")}
@@ -631,7 +635,7 @@ export function TopNav() {
                   className={`${mobileLinkBaseClass} flex w-full items-center justify-between ${
                     activeNavKey === "work" || isProjectsMobileOpen
                       ? "text-[#2FAE8A]"
-                      : "text-[#0B0F14]"
+                      : "text-fg"
                   }`}
                   onClick={() => setIsProjectsMobileOpen((open) => !open)}
                   aria-expanded={isProjectsMobileOpen}
@@ -660,7 +664,7 @@ export function TopNav() {
                       <Link
                         href="/projects"
                         onClick={handleMobileNavClick}
-                        className="block rounded-lg px-4 py-2 text-sm font-sans text-[#0B0F14]/80 hover:bg-[#E6E8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
+                        className="block rounded-lg px-4 py-2 text-sm font-sans text-fg/80 hover:bg-border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
                       >
                         {t("projects")}
                       </Link>
@@ -669,7 +673,7 @@ export function TopNav() {
                       <Link
                         href="/certificates"
                         onClick={handleMobileNavClick}
-                        className="block rounded-lg px-4 py-2 text-sm font-sans text-[#0B0F14]/80 hover:bg-[#E6E8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
+                        className="block rounded-lg px-4 py-2 text-sm font-sans text-fg/80 hover:bg-border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
                       >
                         {t("certificates")}
                       </Link>
@@ -680,7 +684,7 @@ export function TopNav() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleMobileNavClick}
-                        className="block rounded-lg px-4 py-2 text-sm font-sans text-[#0B0F14]/80 hover:bg-[#E6E8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
+                        className="block rounded-lg px-4 py-2 text-sm font-sans text-fg/80 hover:bg-border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FAE8A]"
                       >
                         {t("resume")}
                       </a>
@@ -696,7 +700,7 @@ export function TopNav() {
                   className={`${mobileLinkBaseClass} ${
                     activeNavKey === "blogs"
                       ? "bg-[#2FAE8A]/10 text-[#2FAE8A]"
-                      : "text-[#0B0F14]"
+                      : "text-fg"
                   }`}
                 >
                   {t("blogs")}
@@ -710,7 +714,7 @@ export function TopNav() {
                   className={`${mobileLinkBaseClass} ${
                     activeNavKey === "about"
                       ? "bg-[#2FAE8A]/10 text-[#2FAE8A]"
-                      : "text-[#0B0F14]"
+                      : "text-fg"
                   }`}
                 >
                   {t("about")}
@@ -724,11 +728,15 @@ export function TopNav() {
                   className={`${mobileLinkBaseClass} ${
                     activeNavKey === "contact"
                       ? "bg-[#2FAE8A]/10 text-[#2FAE8A]"
-                      : "text-[#0B0F14]"
+                      : "text-fg"
                   }`}
                 >
                   {t("contact")}
                 </Link>
+              </li>
+
+              <li data-theme-toggle="" className="mt-1 border-t border-border pt-1">
+                <ThemeToggle variant="row" />
               </li>
             </ul>
           </div>

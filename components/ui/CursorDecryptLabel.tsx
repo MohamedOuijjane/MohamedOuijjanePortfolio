@@ -209,7 +209,7 @@ export function CursorDecryptLabel({
                     transform: "translateX(-50%) translateY(-8px)",
                   }
             }
-            className="z-[9999] rounded-xl bg-neutral-800/70 backdrop-blur-sm px-3 py-1.5 shadow-2xl border border-white/10"
+            className="z-[9999] rounded-xl bg-neutral-800/70 dark:bg-[#262626]/70 backdrop-blur-sm px-3 py-1.5 shadow-2xl border border-white/10"
           >
             <span
               className={`${satoshi.className} text-[15px] font-medium tracking-tight text-white/95 whitespace-nowrap`}

@@ -51,7 +51,7 @@ export function SocialRail() {
                 rel="noopener noreferrer"
                 aria-label={link.label}
                 onClick={() => track(`${link.label.toLowerCase()}_click`)}
-                className="group flex h-11 w-11 items-center justify-center rounded-full text-[#0B0F14] transition-all duration-300 hover:-translate-y-1 hover:text-[#0B0F14] hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0F14]"
+                className="group flex h-11 w-11 items-center justify-center rounded-full text-fg transition-all duration-300 hover:-translate-y-1 hover:text-fg hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg"
               >
                 <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
               </a>

@@ -40,14 +40,14 @@ export default function LocaleError({
             {t("title")}
           </h1>
 
-          <p className="mb-8 text-lg text-gray-600 leading-relaxed">
+          <p className="mb-8 text-lg text-fg-muted leading-relaxed">
             {t("description")}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={reset}
-              className="group flex items-center justify-center gap-2 rounded-full bg-black px-8 py-3.5 text-sm font-bold text-white transition-all hover:bg-neutral-800 active:scale-95 w-full sm:w-auto"
+              className="group flex items-center justify-center gap-2 rounded-full bg-fg-strong px-8 py-3.5 text-sm font-bold text-bg transition-all hover:bg-neutral-800 active:scale-95 w-full sm:w-auto"
             >
               <RefreshCcw className="h-4 w-4 transition-transform group-hover:rotate-180 duration-500" />
               {t("retry")}
@@ -55,7 +55,7 @@ export default function LocaleError({
 
             <Link
               href="/"
-              className="flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-8 py-3.5 text-sm font-bold text-gray-900 transition-all hover:bg-gray-50 active:scale-95 w-full sm:w-auto"
+              className="flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-surface px-8 py-3.5 text-sm font-bold text-gray-900 transition-all hover:bg-gray-50 active:scale-95 w-full sm:w-auto"
             >
               <Home className="h-4 w-4" />
               {t("return_home")}

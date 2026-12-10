@@ -62,7 +62,7 @@ export function ScrollDrawUnderline({
 
   return (
     <span className={`relative inline-block ${className}`}>
-      <span className="relative z-10 text-[#0B0F14] font-bold">
+      <span className="relative z-10 text-fg font-bold">
         {text}
       </span>
       <svg
@@ -74,7 +74,7 @@ export function ScrollDrawUnderline({
         <path
           ref={pathRef}
           d={path}
-          stroke="#0B0F14"
+          className="stroke-fg"
           strokeWidth="3"
           fill="none"
           strokeLinecap="round"

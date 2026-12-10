@@ -37,7 +37,7 @@ export function About({
             aria-hidden="true"
             className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl border-2 border-teal-700/40 transition-all duration-150 ease-out group-hover:translate-x-5 group-hover:translate-y-5 group-hover:border-teal-800/55"
           />
-          <div className="relative h-full w-full overflow-hidden rounded-2xl bg-gray-100 ring-1 ring-black/10 transition-all duration-150 ease-out group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-lg">
+          <div className="relative h-full w-full overflow-hidden rounded-2xl bg-surface-muted ring-1 ring-fg-strong/10 transition-all duration-150 ease-out group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-lg">
             <Image
               src="/images/about_me_pic.webp"
               alt="Portrait of Mohamed Ouijjane"
@@ -68,15 +68,15 @@ export function About({
             fadeSize="80px"
           >
             {showHeading && (
-              <h2 className="mb-6 font-sans text-3xl font-bold text-[#0B0F14] md:text-4xl">
+              <h2 className="mb-6 font-sans text-3xl font-bold text-fg md:text-4xl">
                 {t("heading")}
               </h2>
             )}
-            <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+            <div className="space-y-6 text-lg text-fg-muted leading-relaxed">
               <p>
                 {t("intro_start")}{" "}
                 <span
-                  className="relative inline-block font-bold text-[#0B0F14] cursor-default"
+                  className="relative inline-block font-bold text-fg cursor-default"
                   onMouseEnter={() => setIsNameHovered(true)}
                   onMouseLeave={() => setIsNameHovered(false)}
                 >
@@ -91,7 +91,7 @@ export function About({
               </p>
               <p>
                 {t("focus_start")}{" "}
-                <span className="font-medium text-[#0B0F14]">
+                <span className="font-medium text-fg">
                   {t("focus_highlight")}
                 </span>
                 {t("focus_end")}
@@ -100,7 +100,7 @@ export function About({
 
             {showCoreExpertise && (
               <div className="space-y-1">
-                <h3 className="px-1 font-sans text-xl font-bold text-[#0B0F14]">
+                <h3 className="px-1 font-sans text-xl font-bold text-fg">
                   {t("expertise")}
                 </h3>
                 <CoreExpertiseMarquee />

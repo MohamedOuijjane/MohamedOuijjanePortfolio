@@ -125,7 +125,7 @@ export function Contact() {
     >
       <GlassCard className="relative z-10 transform px-8 py-10 sm:px-12 sm:py-12 lg:px-16 lg:w-[calc(100%+5cm)] lg:-ml-[2cm] lg:-mt-[1cm] lg:pt-[calc(3rem+1.5cm)] lg:pb-[calc(3rem+2cm)] lg:pl-[calc(4rem+2cm)] lg:pr-[calc(4rem+3cm)]">
         <div className="flex flex-col justify-center pt-[19px]">
-          <h2 className="mb-6 font-sans text-3xl font-bold text-[#0B0F14] md:text-4xl">
+          <h2 className="mb-6 font-sans text-3xl font-bold text-fg md:text-4xl">
             {t("heading")}
           </h2>
         </div>
@@ -134,14 +134,14 @@ export function Contact() {
           {/* Left Column: Personal Information */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-fg-muted leading-relaxed">
                 {t("direct_text")}
               </p>
             </div>
 
             <div className="flex flex-col gap-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -162,7 +162,7 @@ export function Contact() {
                   </p>
                   <a
                     href="mailto:ouijjanemohamed2024@gmail.com?subject=Contact%20from%20Portfolio"
-                    className="text-base font-semibold text-[#0B0F14] hover:text-teal-700 transition-colors"
+                    className="text-base font-semibold text-fg hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
                   >
                     ouijjanemohamed2024@gmail.com
                   </a>
@@ -170,7 +170,7 @@ export function Contact() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -190,7 +190,7 @@ export function Contact() {
                   </p>
                   <a
                     href="tel:+212656706270"
-                    className="text-base font-semibold text-[#0B0F14] hover:text-teal-700 transition-colors"
+                    className="text-base font-semibold text-fg hover:text-teal-700 dark:hover:text-teal-400 transition-colors"
                   >
                     +212 656 706 270
                   </a>
@@ -198,7 +198,7 @@ export function Contact() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -217,7 +217,7 @@ export function Contact() {
                   <p className="text-sm font-medium text-gray-500">
                     {t("location")}
                   </p>
-                  <p className="text-base font-semibold text-[#0B0F14]">
+                  <p className="text-base font-semibold text-fg">
                     {t("location_value")}
                   </p>
                 </div>
@@ -226,13 +226,13 @@ export function Contact() {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div className="relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-8 shadow-sm md:p-10 lg:translate-x-[3cm]">
+          <div className="relative overflow-hidden rounded-2xl border border-gray-100 bg-surface p-8 shadow-sm md:p-10 lg:translate-x-[3cm]">
             <BorderTrail
               size={120}
-              className="bg-black opacity-100"
+              className="bg-fg-strong opacity-100"
               style={{
                 boxShadow:
-                  "0 0 25px 8px rgba(0,0,0,0.4), 0 0 50px 15px rgba(0,0,0,0.3)",
+                  "0 0 25px 8px rgba(var(--hero-line), 0.4), 0 0 50px 15px rgba(var(--hero-line), 0.3)",
               }}
             />
             {formStatus === "success" ? (
@@ -252,17 +252,17 @@ export function Contact() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-[#0B0F14]">
+                <h3 className="text-2xl font-bold text-fg">
                   {t("success_title")}
                 </h3>
-                <p className="mt-2 text-gray-600">{t("success_message")}</p>
+                <p className="mt-2 text-fg-muted">{t("success_message")}</p>
                 <button
                   onClick={() => {
                     setFormStatus("idle");
                     setGlobalError(null);
                     setFieldErrors({});
                   }}
-                  className="mt-6 font-medium text-teal-700 hover:underline"
+                  className="mt-6 font-medium text-teal-700 dark:text-teal-400 hover:underline"
                 >
                   {t("send_another")}
                 </button>
@@ -355,7 +355,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#0B0F14] px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:bg-neutral-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-fg px-8 py-4 text-base font-semibold text-bg transition-all duration-300 hover:bg-neutral-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <>

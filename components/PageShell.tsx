@@ -12,7 +12,7 @@ interface PageShellProps {
 export function PageShell({ children }: PageShellProps) {
   return (
     <div
-      className={`min-h-screen bg-white relative overflow-x-hidden ${satoshi.variable} font-sans`}
+      className={`min-h-screen bg-bg relative overflow-x-hidden ${satoshi.variable} font-sans`}
     >
       {/* Background layer identical to Home */}
       <AnimatedLines />

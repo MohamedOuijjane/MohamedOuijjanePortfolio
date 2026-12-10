@@ -21,7 +21,7 @@ export function Hero() {
           <div className="max-w-3xl transform translate-x-[38px]">
             {/* Big Name */}
             <h1
-              className={`${satoshi.className} text-4xl font-black tracking-[-0.03em] text-black sm:text-6xl lg:text-7xl leading-[1.05] [font-feature-settings:normal] [font-variation-settings:normal]`}
+              className={`${satoshi.className} text-4xl font-black tracking-[-0.03em] text-fg-strong sm:text-6xl lg:text-7xl leading-[1.05] [font-feature-settings:normal] [font-variation-settings:normal]`}
             >
               <DecryptHoverText text="Mohamed Ouijjane." />
             </h1>

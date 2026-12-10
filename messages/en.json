@@ -103,7 +103,12 @@
     "resume": "Resume",
     "projects_desc": "Selected work, case studies, and builds.",
     "certificates_desc": "Verified learning and credentials.",
-    "resume_desc": "Professional experience and skills."
+    "resume_desc": "Professional experience and skills.",
+    "theme_to_dark": "Switch to dark theme",
+    "theme_to_light": "Switch to light theme",
+    "theme_dark": "Dark",
+    "theme_light": "Light",
+    "theme": "Theme"
   },
   "about": {
     "heading": "About Me",

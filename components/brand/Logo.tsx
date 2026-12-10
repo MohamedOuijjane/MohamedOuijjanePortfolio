@@ -19,7 +19,7 @@ export function Logo({ className = "", onClick }: LogoProps) {
           alt="Mohamed Ouijjane logo"
           width={120}
           height={32}
-          className="h-8 w-auto md:h-10 object-contain"
+          className="h-8 w-auto md:h-10 object-contain dark:invert dark:hue-rotate-180"
           priority
         />
       </div>

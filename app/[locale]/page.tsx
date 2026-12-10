@@ -38,7 +38,7 @@ export default async function Home({ params }: HomeProps) {
   };
 
   return (
-    <div className="scroll-smooth bg-white relative">
+    <div className="scroll-smooth bg-bg relative">
       <AnimatedLines />
       <script
         type="application/ld+json"

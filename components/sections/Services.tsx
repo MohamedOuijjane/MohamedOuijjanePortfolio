@@ -36,10 +36,10 @@ export function ServicesSection({ variant }: { variant: ServicesVariant }) {
         fadeSize="80px"
       >
         <div className="mb-12">
-          <h2 className="font-sans text-4xl font-bold tracking-tight text-[#0B0F14] md:text-5xl">
+          <h2 className="font-sans text-4xl font-bold tracking-tight text-fg md:text-5xl">
             {t("heading")}
           </h2>
-          <p className="mt-6 max-w-2xl font-sans text-xl text-gray-600 leading-relaxed">
+          <p className="mt-6 max-w-2xl font-sans text-xl text-fg-muted leading-relaxed">
             {t("subheading")}
           </p>
         </div>
@@ -63,14 +63,14 @@ export function ServicesSection({ variant }: { variant: ServicesVariant }) {
             {!isExpanded ? (
               <button
                 onClick={() => setIsExpanded(true)}
-                className="group relative flex items-center justify-center gap-2 rounded-full bg-[#0B0F14] px-8 py-3.5 text-sm font-bold text-white transition-all hover:bg-neutral-800 active:scale-95"
+                className="group relative flex items-center justify-center gap-2 rounded-full bg-fg px-8 py-3.5 text-sm font-bold text-bg transition-all hover:bg-neutral-800 active:scale-95"
               >
                 {t("see_more")}
               </button>
             ) : (
               <button
                 onClick={() => setIsExpanded(false)}
-                className="group relative flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-8 py-3.5 text-sm font-bold text-[#0B0F14] transition-all hover:bg-neutral-50 active:scale-95"
+                className="group relative flex items-center justify-center gap-2 rounded-full border border-neutral-200 bg-surface px-8 py-3.5 text-sm font-bold text-fg transition-all hover:bg-neutral-50 active:scale-95"
               >
                 {t("show_less")}
               </button>
