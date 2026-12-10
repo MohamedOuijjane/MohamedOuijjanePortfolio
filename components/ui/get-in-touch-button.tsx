@@ -28,7 +28,7 @@ export function GetInTouchButton({
       )}
     >
       <span className="relative z-10">{label}</span>
-      <div className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full border border-fg-strong/10 transition-all duration-300 group-hover:border-bg group-hover:bg-surface focus-visible:border-bg focus-visible:bg-surface">
+      <div className="cta-arrow-idle relative z-10 flex h-7 w-7 items-center justify-center rounded-full border border-fg-strong/10 transition-all duration-300 group-hover:border-bg group-hover:bg-surface focus-visible:border-bg focus-visible:bg-surface">
         <ArrowRightIcon
           className={cn(
             "h-4 w-4 transition-transform duration-300",

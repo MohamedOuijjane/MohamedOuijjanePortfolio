@@ -1,49 +1,69 @@
 "use client";
 
+import { useRef } from "react";
+import { useScroll } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { ScrollCue } from "@/components/ScrollCue";
-import { DecryptHoverText } from "@/components/DecryptHoverText";
 import { satoshi } from "@/lib/fonts";
 import { GetInTouchButton } from "@/components/ui/get-in-touch-button";
-import { GlassCard } from "@/components/ui/GlassCard";
+import { HeroPixelName } from "@/components/hero/HeroPixelName";
+
+const NAME = "Mohamed OUIJJANE";
 
 export function Hero() {
   const t = useTranslations("hero");
   const tc = useTranslations("common");
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // 0 when the section top hits the viewport top, 1 when its bottom reaches
+  // the viewport bottom: the sticky frame stays pinned over that distance.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
 
   return (
     <section
       id="home"
-      className={`relative flex min-h-[calc(100vh-80px)] flex-col items-center justify-center py-16 sm:py-20 ${satoshi.variable} font-sans`}
+      ref={sectionRef}
+      className={`relative h-[250vh] ${satoshi.variable} font-sans`}
     >
-      <div className="relative z-10 flex w-full justify-center px-4 sm:px-6 lg:px-8">
-        <GlassCard className="transform mt-[calc(-32px-1cm)] w-[calc(100%+65px)] translate-x-[18px] translate-y-[24px] max-w-[1200px] min-h-[calc(55vh+1cm)] sm:mt-[calc(-48px-1cm)] sm:w-[calc(100%+131px)] sm:translate-x-[37px] sm:translate-y-[40px] sm:min-h-[calc(60vh+1cm)] lg:mt-[calc(-75px-1cm)] lg:w-[calc(100%+262px)] lg:translate-x-[75px] lg:translate-y-[75px] lg:min-h-[calc(70vh+1cm)] flex flex-col justify-center px-10 sm:px-16 lg:px-24 pt-[1cm] pb-[1cm]">
-          <div className="max-w-3xl transform translate-x-[38px]">
-            {/* Big Name */}
-            <h1
-              className={`${satoshi.className} text-4xl font-black tracking-[-0.03em] text-fg-strong sm:text-6xl lg:text-7xl leading-[1.05] [font-feature-settings:normal] [font-variation-settings:normal]`}
-            >
-              <DecryptHoverText text="Mohamed Ouijjane." />
-            </h1>
+      <h1 className="sr-only">
+        {NAME} — {t("title_after")}
+      </h1>
 
-            {/* Role line */}
-            <p className="mt-6 text-xl font-bold text-neutral-800 sm:text-2xl lg:text-3xl">
-              {t("role")}
-            </p>
+      <div
+        data-hero-frame=""
+        className="sticky top-0 z-10 flex h-[100svh] flex-col px-[clamp(24px,8vw,150px)] pb-10 pt-24 sm:pb-14 sm:pt-28">
+        {/* Top: greeting, fixed during the transition */}
+        <p className="relative z-10 text-lg font-medium text-fg-muted sm:text-xl lg:text-2xl">
+          {t("greeting")}{" "}
+          <span className="hero-wave" role="img" aria-hidden="true">
+            👋
+          </span>
+        </p>
 
-            {/* Supporting sentence */}
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 sm:text-lg lg:text-xl">
-              {t("supporting")}
-            </p>
+        {/* Centre: the name in pixels, then the title */}
+        <div className="relative z-0 min-h-0 flex-1 py-4">
+          <HeroPixelName
+            name={NAME}
+            title={t("title_after")}
+            progress={scrollYProgress}
+            fontFamily={satoshi.style.fontFamily}
+          />
+        </div>
 
-            {/* CTA Button */}
-            <div className="mt-10">
-              <GetInTouchButton href="#contact" label={tc("get_in_touch")} />
-            </div>
-          </div>
-        </GlassCard>
+        {/* Bottom: supporting sentence and call to action, fixed too */}
+        <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">
+            {t("supporting")}
+          </p>
+          <GetInTouchButton
+            href="#contact"
+            label={tc("get_in_touch")}
+            className="shrink-0"
+          />
+        </div>
       </div>
-      <ScrollCue />
     </section>
   );
 }

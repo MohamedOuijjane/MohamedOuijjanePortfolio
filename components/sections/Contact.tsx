@@ -232,7 +232,7 @@ export function Contact() {
               className="bg-fg-strong opacity-100"
               style={{
                 boxShadow:
-                  "0 0 25px 8px rgba(var(--hero-line), 0.4), 0 0 50px 15px rgba(var(--hero-line), 0.3)",
+                  "0 0 25px 8px rgba(var(--ink-rgb), 0.4), 0 0 50px 15px rgba(var(--ink-rgb), 0.3)",
               }}
             />
             {formStatus === "success" ? (

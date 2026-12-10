@@ -19,7 +19,9 @@
   },
   "hero": {
     "role": "Développeur Full-Stack",
-    "supporting": "Passionné par la création d'expériences utilisateur intuitives et engageantes. Spécialisé dans la transformation d'idées en produits magnifiquement conçus."
+    "supporting": "Passionné par la création d'expériences utilisateur intuitives et engageantes. Spécialisé dans la transformation d'idées en produits magnifiquement conçus.",
+    "greeting": "Salut ! Moi c'est",
+    "title_after": "Ingénieur Logiciel"
   },
   "services": {
     "heading": "Ce Que Je Fais",

@@ -20,8 +20,7 @@
   --glass: rgba(255, 255, 255, 0.98);
   --grid-line: rgba(55, 65, 81, 1);
   --grid-opacity: 0.08;
-  --hero-line: 0, 0, 0; /* r, g, b used by the HeroCardLines canvas */
-  --hero-line-alpha: 1; /* multiplier applied to the canvas line opacity */
+  --ink-rgb: 0, 0, 0; /* r, g, b of the ink colour, for rgba() glows */
   /* Legacy pair kept as on main: body text colour has always been #e6eaf2. */
   --background: var(--bg);
   --foreground: #e6eaf2;
@@ -40,8 +39,7 @@
   --glass: rgba(11, 15, 20, 0.96);
   --grid-line: rgba(255, 255, 255, 1);
   --grid-opacity: 0.13;
-  --hero-line: 255, 255, 255;
-  --hero-line-alpha: 1.5;
+  --ink-rgb: 255, 255, 255;
   color-scheme: dark;
 
   /*
@@ -305,6 +303,48 @@ samp {
 
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+/* Hero greeting: waving hand */
+.hero-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: hero-wave 2.6s ease-in-out infinite;
+}
+
+@keyframes hero-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/*
+ * "Get in touch" at rest: the small circle (and the arrow inside it) turns
+ * from 0 to 45deg and back, so the arrow goes from ↗ to → in a loop.
+ * The circle is rotated rather than the arrow: the arrow keeps its own
+ * -rotate-45 / group-hover:rotate-0 transition, which a CSS animation on the
+ * same property would cancel. The loop stops on hover and keyboard focus, so
+ * the hover effect is the original one, and is never declared when the user
+ * prefers reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .cta-arrow-idle {
+    animation: cta-arrow-nudge 2.2s ease-in-out infinite;
+  }
+}
+
+.group:hover .cta-arrow-idle,
+.group:focus-visible .cta-arrow-idle {
+  animation: none;
+}
+
+@keyframes cta-arrow-nudge {
+  0%, 15% { rotate: 0deg; }
+  50%, 65% { rotate: 45deg; }
+  100% { rotate: 0deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
