@@ -30,7 +30,10 @@ export function AnimatedUnderlineInline({
           stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
+          // Start `d` from a real path: without it, framer-motion animates `d`
+          // from undefined on remount (e.g. after a locale switch) and the
+          // browser logs "Expected moveto path command, "undefined"".
+          initial={{ pathLength: 0, d: defaultPath }}
           animate={{ 
             pathLength: isVisible ? 1 : 0,
             d: isHovered ? hoverPath : defaultPath

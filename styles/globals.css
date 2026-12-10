@@ -321,6 +321,32 @@ samp {
   50% { transform: rotate(10deg); }
 }
 
+/*
+ * "Get in touch" at rest: the small circle (and the arrow inside it) turns
+ * from 0 to 45deg and back, so the arrow goes from ↗ to → in a loop.
+ * The circle is rotated rather than the arrow: the arrow keeps its own
+ * -rotate-45 / group-hover:rotate-0 transition, which a CSS animation on the
+ * same property would cancel. The loop stops on hover and keyboard focus, so
+ * the hover effect is the original one, and is never declared when the user
+ * prefers reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .cta-arrow-idle {
+    animation: cta-arrow-nudge 2.2s ease-in-out infinite;
+  }
+}
+
+.group:hover .cta-arrow-idle,
+.group:focus-visible .cta-arrow-idle {
+  animation: none;
+}
+
+@keyframes cta-arrow-nudge {
+  0%, 15% { rotate: 0deg; }
+  50%, 65% { rotate: 45deg; }
+  100% { rotate: 0deg; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
