@@ -48,8 +48,8 @@ export default async function Home({ params }: HomeProps) {
       />
       <TopNav />
       <SocialRail />
+      <Hero />
       <div className="mx-auto max-w-[1200px] px-6">
-        <Hero />
         <About showCoreExpertise={false} />
         <Services />
         <Skills />

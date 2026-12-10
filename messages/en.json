@@ -19,7 +19,9 @@
   },
   "hero": {
     "role": "Full-Stack Developer",
-    "supporting": "Passionate about creating intuitive and engaging user experiences. Specialize in transforming ideas into beautifully crafted products."
+    "supporting": "Passionate about creating intuitive and engaging user experiences. Specialize in transforming ideas into beautifully crafted products.",
+    "greeting": "Hi! This is",
+    "title_after": "Software Engineer"
   },
   "services": {
     "heading": "What I Do",
