@@ -175,7 +175,12 @@
   "certificates": {
     "title": "Certificates",
     "empty_main": "I am currently working on obtaining professional certifications. This section will be updated soon with my latest achievements.",
-    "empty_note": "In the meantime, feel free to explore my projects or blog."
+    "empty_note": "In the meantime, feel free to explore my projects or blog.",
+    "subtitle": "Verifiable certifications earned from technology vendors.",
+    "issued_on": "Issued on",
+    "verify": "Verify",
+    "verify_aria": "Verify the {name} certificate (opens in a new tab)",
+    "image_alt": "{name} certificate"
   },
   "blogs": {
     "title": "Blogs",

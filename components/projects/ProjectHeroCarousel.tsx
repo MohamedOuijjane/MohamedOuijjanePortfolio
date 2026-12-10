@@ -30,11 +30,18 @@ const copagMdmImages = [
 
 const portfolioImages = ["/images/projects/portfolio/portfolio_image.webp"];
 
-export function ProjectHeroCarousel({ slug }: { slug?: string }) {
+export function ProjectHeroCarousel({
+  slug,
+  images: customImages,
+}: {
+  slug?: string;
+  images?: string[];
+}) {
   let images = cpuGridImages;
   if (slug === "certifyease-language-exam-platform") images = certifyEaseImages;
   if (slug === "copag-mdm") images = copagMdmImages;
   if (slug === "portfolio-website") images = portfolioImages;
+  if (customImages && customImages.length > 0) images = customImages;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
